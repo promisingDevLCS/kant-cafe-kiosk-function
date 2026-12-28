@@ -49,11 +49,34 @@ def print_receipt():
 
     print(f"합계: {total}원")
     if total >= 10000:
-        discount = total * 10 // 100
-        total -= discount
-        print(f"할인: -{discount}원")
+        while True:
+            # 할인율 설정
+            discountRate = input("적용할 할인율 입력(기본 10%): ")
+            if discountRate == "":
+                total, discount = calc_discount(total, 10)  # 디폴트 할인율 10%
+                print(f"할인: -{discount}원")
+                break
+            # 예외 처리를 위한 try-except문
+            try:
+                rate = int(discountRate)
+                if rate < 0:
+                    print("0 이상의 숫자를 입력하세요.")
+                    continue
+                # 정상적인 입력의 경우 break
+                total, discount = calc_discount(total, rate)
+                print(f"할인: -{discount}원")
+                break
+            except ValueError:
+                print("숫자만 입력하세요.")
+            
     print(f"결제 금액: {total}원")
 
+# TODO 6. calc_discount : 할인 금액 계산, 따로 명시되지 않은 경우 디폴트 10%
+def calc_discount(totalPrice, discountRate):
+    discount = totalPrice * int(discountRate) // 100
+    totalPrice -= discount
+    
+    return totalPrice, discount
 
 # ===== 키오스크 시작 =====
 print("=== 카페 키오스크 ===")
