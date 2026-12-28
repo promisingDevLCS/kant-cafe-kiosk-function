@@ -57,11 +57,7 @@ def print_receipt():
 
 # ===== 키오스크 시작 =====
 print("=== 카페 키오스크 ===")
-
-# for menu in menus:
-#     print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
 print_menu()
-
 print("0. 결제하기")
 
 while True:
@@ -70,10 +66,6 @@ while True:
         break
 
     selected = None
-    # for menu in menus:
-    #     if menu["id"] == choice:
-    #         selected = menu
-    #         break
     selected = find_menu(choice)
 
     if selected is None:
@@ -85,26 +77,9 @@ while True:
         print("수량은 1개 이상이어야 합니다.")
         continue
 
-    # cart.append({"name": selected["name"], "price": selected["price"], "count": count})
     add_to_cart(selected, count)
 
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
 else:
     print_receipt()
-    # print("=== 영수증 ===")
-    # for item in cart:
-    #     amount = item["price"] * item["count"]
-    #     print(f"{item['name']} x {item['count']} = {amount}원")
-
-    # total = 0
-    # # for item in cart:
-    # #     total += item["price"] * item["count"]
-    # total = calc_total()
-
-    # print(f"합계: {total}원")
-    # if total >= 10000:
-    #     discount = total * 10 // 100
-    #     total -= discount
-    #     print(f"할인: -{discount}원")
-    # print(f"결제 금액: {total}원")
